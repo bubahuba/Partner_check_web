@@ -1,20 +1,20 @@
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/router'
 import Head from 'next/head'
 import { detectLanguage } from '../lib/languages'
 import OpenGraphMeta from '../components/OpenGraphMeta'
 
+const title = 'PartnerCheck — Coincidence Does Not Exist'
+const description = 'Every phone number hides a color. Discover hidden patterns in your contacts.'
+
 export default function Home() {
-  const router = useRouter()
   const [locale, setLocale] = useState('')
-  const title = 'PartnerCheck — Coincidence Does Not Exist'
-  const description = 'Every phone number hides a color. Discover hidden patterns in your contacts.'
 
   useEffect(() => {
     const lang = detectLanguage()
     setLocale(lang)
-    router.replace(`/${lang}/`)
-  }, [router])
+    // Full navigation: reliable on static export (avoids client-side data route fetch from /).
+    window.location.replace(`/${lang}/`)
+  }, [])
 
   return (
     <>
@@ -29,3 +29,6 @@ export default function Home() {
     </>
   )
 }
+
+// Root is only a language redirect — skip site chrome until the locale page loads.
+Home.getLayout = (page) => page

@@ -14,7 +14,7 @@ The static files will be generated in the `out/` directory.
 
 ### Netlify
 
-The `public/_redirects` file is automatically used by Netlify to handle client-side routing. No additional configuration needed.
+This site uses Next.js static export with a pre-rendered HTML file per locale route (`/en/`, `/cz/`, etc.). Do **not** add a catch-all `/* → /index.html` redirect—it can break navigation from `/` when Next loads `/_next/data/*.json`.
 
 ### Vercel
 

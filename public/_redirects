@@ -1,3 +1,3 @@
-# Netlify redirects for client-side routing
-/*    /index.html   200
-
+# Next static export ships HTML per route; no SPA catch-all needed.
+# A `/* → /index.html` rule breaks client navigation from `/` on some hosts
+# by serving HTML for `/_next/data/*` requests.
