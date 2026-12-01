@@ -3,7 +3,7 @@ import { useRouter } from 'next/router'
 import ThemeToggle from './ThemeToggle'
 import LanguageSelector from './LanguageSelector'
 import Link from 'next/link'
-import { isRtlLocale, getWebAppUrl } from '../lib/languages'
+import { isRtlLocale, getWebAppUrl, getAiUrl } from '../lib/languages'
 import { trackEvent } from '../lib/analytics'
 import { getNavLabel } from '../lib/nav'
 
@@ -30,12 +30,17 @@ export default function Layout({ children }) {
   }
 
   const runAppLabel = getNavLabel('runApp', locale)
+  const tryWithAiLabel = getNavLabel('tryWithAi', locale)
   const documentationLabel = getNavLabel('documentation', locale)
 
   const runAppLinkClassName =
     'inline-flex items-center px-3 py-1.5 rounded-lg bg-violet-600 text-white text-sm font-medium hover:bg-violet-500 transition-colors'
 
+  const tryWithAiLinkClassName =
+    'inline-flex items-center px-3 py-1.5 rounded-lg border border-cyan-500/60 text-cyan-700 dark:text-cyan-300 text-sm font-medium hover:bg-cyan-500/10 dark:hover:bg-cyan-500/15 transition-colors'
+
   const webAppUrl = getWebAppUrl(locale)
+  const aiUrl = getAiUrl()
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-200">
@@ -47,6 +52,13 @@ export default function Layout({ children }) {
                 PartnerCheck
               </Link>
               <div className="hidden md:flex items-center space-x-6">
+                <a
+                  href={aiUrl}
+                  className={tryWithAiLinkClassName}
+                  onClick={() => trackEvent('click-ai', { location: 'nav' })}
+                >
+                  {tryWithAiLabel}
+                </a>
                 <a
                   href={webAppUrl}
                   className={runAppLinkClassName}
@@ -83,6 +95,16 @@ export default function Layout({ children }) {
           </div>
           {mobileMenuOpen && (
             <div className="md:hidden pb-4 space-y-2">
+              <a
+                href={aiUrl}
+                className={`block w-fit mx-4 ${tryWithAiLinkClassName}`}
+                onClick={() => {
+                  trackEvent('click-ai', { location: 'nav-mobile' })
+                  setMobileMenuOpen(false)
+                }}
+              >
+                {tryWithAiLabel}
+              </a>
               <a
                 href={webAppUrl}
                 className={`block w-fit mx-4 ${runAppLinkClassName}`}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
-import { getWebAppUrl } from '../lib/languages'
+import { getWebAppUrl, getAiUrl } from '../lib/languages'
 import { trackEvent } from '../lib/analytics'
 import { getLandingContent, getStaticDemoContacts, generateRandomDemoContacts } from '../lib/landing'
 import SwipeableContactShowcase from './SwipeableContactShowcase'
@@ -84,7 +84,9 @@ export default function LandingPage({ locale, title, description }) {
 
   const docsPath = `/${locale}/documentation/`
   const webAppUrl = getWebAppUrl(locale)
-  const { dualColor, psychology, ordering, favorites, ui } = t
+  const aiUrl = getAiUrl()
+  const haikuPreviewSrc = `/haiku/haiku-${locale}.svg`
+  const { dualColor, psychology, ordering, favorites, ui, ai } = t
 
   return (
     <>
@@ -177,6 +179,83 @@ export default function LandingPage({ locale, title, description }) {
                       <ContactCardPreview {...demoContacts[0]} digits={`${demoContacts[0].code} → ${demoContacts[0].codeReversed}`} outerTooltip={ui.outerTooltip} innerTooltip={ui.innerTooltip} />
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* AI color readings */}
+        <section
+          id="ai-readings"
+          className="relative overflow-hidden bg-gradient-to-br from-violet-950 via-[#0c0c18] to-cyan-950 text-white py-20 lg:py-28 border-y border-violet-500/20 transition-colors duration-200"
+        >
+          <ColorOrb color="#22d3ee" className="absolute -top-16 end-[-8%]" size="xl" />
+          <ColorOrb color="#a855f7" className="absolute bottom-0 start-[-5%] animate-float-delayed" size="lg" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(168,85,247,0.15)_0%,_transparent_55%)]" aria-hidden="true" />
+
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+              <div className="min-w-0">
+                <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-cyan-200 text-xs font-semibold tracking-[0.12em] uppercase mb-6">
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" aria-hidden="true" />
+                  {ai.badge}
+                </p>
+                <h2 className="landing-display text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 leading-tight">
+                  <span className="block">{ai.title}</span>
+                  <span className="block bg-gradient-to-r from-cyan-300 via-violet-300 to-rose-300 bg-clip-text text-transparent">
+                    {ai.titleAccent}
+                  </span>
+                </h2>
+                <p className="text-base sm:text-lg text-zinc-300 leading-relaxed mb-10 max-w-xl">
+                  {ai.description}
+                </p>
+
+                <div className="grid sm:grid-cols-3 gap-4 mb-10">
+                  {ai.features.map((feature) => (
+                    <div
+                      key={feature.title}
+                      className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm"
+                    >
+                      <h3 className="font-semibold text-cyan-200 text-sm mb-1.5">{feature.title}</h3>
+                      <p className="text-xs text-zinc-400 leading-relaxed">{feature.description}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <a
+                  href={aiUrl}
+                  onClick={() => trackEvent('click-ai', { location: 'ai-section' })}
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 text-white font-semibold text-base hover:from-cyan-400 hover:to-violet-400 transition-all hover:scale-[1.02] shadow-lg shadow-violet-500/25"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.5}
+                      d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                    />
+                  </svg>
+                  {ai.cta}
+                </a>
+              </div>
+
+              <div className="relative flex justify-center lg:justify-end">
+                <div className="relative w-full max-w-md">
+                  <div className="absolute -inset-4 bg-gradient-to-br from-cyan-500/30 to-violet-500/30 rounded-[2rem] blur-2xl" aria-hidden="true" />
+                  <figure className="relative rounded-[1.75rem] overflow-hidden ring-1 ring-white/15 shadow-2xl shadow-black/40 bg-black/20">
+                    <img
+                      src={haikuPreviewSrc}
+                      alt=""
+                      width={1080}
+                      height={1080}
+                      className="w-full h-auto block"
+                      loading="lazy"
+                    />
+                    <figcaption className="px-4 py-3 text-center text-[11px] text-zinc-400 border-t border-white/10 bg-black/30">
+                      {ai.sampleCaption}
+                    </figcaption>
+                  </figure>
                 </div>
               </div>
             </div>
