@@ -147,6 +147,13 @@ export default function LandingPage({ locale, title, description }) {
                     </svg>
                     {t.ctaWebApp}
                   </a>
+                  <a
+                    href={aiUrl}
+                    onClick={() => trackEvent('click-ai', { location: 'hero' })}
+                    className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-cyan-400 text-cyan-700 font-medium text-base hover:border-cyan-500 hover:bg-cyan-50 dark:border-cyan-500/60 dark:text-cyan-300 dark:hover:border-cyan-400 dark:hover:bg-cyan-500/10 transition-colors"
+                  >
+                    {t.ai.cta}
+                  </a>
                   <Link
                     href={docsPath}
                     onClick={() => trackEvent('click-docs', { location: 'hero' })}
@@ -490,6 +497,16 @@ export default function LandingPage({ locale, title, description }) {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m-9 9a9 9 0 019-9" />
                 </svg>
                 <span className="font-semibold">{t.ctaWebApp}</span>
+              </a>
+              <a
+                href={aiUrl}
+                onClick={() => trackEvent('click-ai', { location: 'download' })}
+                className="flex items-center gap-3 px-6 py-3 rounded-2xl border border-cyan-400 text-cyan-700 dark:border-cyan-500/60 dark:text-cyan-300 hover:bg-cyan-50 dark:hover:bg-cyan-500/10 transition-colors"
+              >
+                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+                </svg>
+                <span className="font-semibold">{t.ai.cta}</span>
               </a>
               <a
                 className="flex items-center gap-3 px-6 py-3 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 shadow-sm dark:shadow-none"
